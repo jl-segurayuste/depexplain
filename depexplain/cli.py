@@ -4,6 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from depexplain import __version__
 from depexplain.diagnose import diagnose_project, diagnose_project_by_import_name
 from depexplain.explain import explain_undeclared, extract_module_name
 from depexplain.report import to_console, to_json
@@ -54,6 +55,7 @@ def _cmd_explain(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="depexplain")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_diagnose = sub.add_parser("diagnose", help="Compara lo instalado contra lo declarado")
