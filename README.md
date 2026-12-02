@@ -1,5 +1,9 @@
 # depexplain
 
+[![CI](https://github.com/jl-segurayuste/depexplain/actions/workflows/ci.yml/badge.svg)](https://github.com/jl-segurayuste/depexplain/actions/workflows/ci.yml)
+[![Python 3.11–3.15](https://img.shields.io/badge/python-3.11%20%E2%80%93%203.15-blue.svg)](https://github.com/jl-segurayuste/depexplain/blob/main/pyproject.toml)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](https://github.com/jl-segurayuste/depexplain/blob/main/LICENSE)
+
 Traduce un `ImportError`/`ModuleNotFoundError` a un diagnóstico claro: qué
 tienes instalado, qué pide el proyecto, y el comando exacto para arreglarlo —
 en vez de tener que averiguarlo tú mismo comparando versiones a mano.
@@ -16,7 +20,7 @@ Fix: pip install "pydantic==1.10.0"
 
 ## Así se ve
 
-![Salida de depexplain sobre un proyecto de ejemplo](docs/img/demo.svg)
+![Salida de depexplain sobre un proyecto de ejemplo](https://raw.githubusercontent.com/jl-segurayuste/depexplain/main/docs/img/demo.svg)
 
 <sub>Ejecución real sobre un proyecto con una dependencia sin instalar y otra con versión incompatible (todos los datos son ficticios).</sub>
 
