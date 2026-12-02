@@ -1,5 +1,6 @@
 # depexplain
 
+[![PyPI](https://img.shields.io/pypi/v/depexplain.svg)](https://pypi.org/project/depexplain/)
 [![CI](https://github.com/jl-segurayuste/depexplain/actions/workflows/ci.yml/badge.svg)](https://github.com/jl-segurayuste/depexplain/actions/workflows/ci.yml)
 [![Python 3.11–3.15](https://img.shields.io/badge/python-3.11%20%E2%80%93%203.15-blue.svg)](https://github.com/jl-segurayuste/depexplain/blob/main/pyproject.toml)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](https://github.com/jl-segurayuste/depexplain/blob/main/LICENSE)
@@ -38,7 +39,9 @@ versión tienes instalada, y qué versión pide realmente el proyecto.
 Todavía no está en PyPI:
 
 ```bash
-pip install git+https://github.com/jl-segurayuste/depexplain.git
+pipx install depexplain    # recomendado para herramientas de línea de comandos
+# o bien
+pip install depexplain
 ```
 
 ## Uso
