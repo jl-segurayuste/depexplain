@@ -30,7 +30,7 @@ dev = ["pytest>=7.4", "pytest-cov>=5", "mypy==2.4.1", "ruff==0.17.6"]
 Homepage = "https://github.com/jl-segurayuste/depexplain"
 Source = "https://github.com/jl-segurayuste/depexplain"
 Issues = "https://github.com/jl-segurayuste/depexplain/issues"
-Changelog = "https://github.com/jl-segurayuste/depexplain/releases"
+Changelog = "https://github.com/jl-segurayuste/depexplain/blob/main/CHANGELOG.md"
 
 [project.scripts]
 depexplain = "depexplain.cli:main"
