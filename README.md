@@ -51,6 +51,7 @@ depexplain diagnose .                    # compara todo lo declarado vs. lo inst
 depexplain diagnose . --all              # incluye también lo que está OK
 depexplain diagnose . --json
 depexplain diagnose . --fail-on-problems # código de salida 1 si hay algo mal (para CI)
+                                         # código 2 si la ruta no existe o no es un directorio
 
 depexplain explain "ModuleNotFoundError: No module named 'yaml'"
 echo "$ERROR" | depexplain explain       # o por stdin, pegando el traceback completo

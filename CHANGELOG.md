@@ -5,7 +5,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 release en GitHub; desde la 0.1.4, también su paquete en PyPI. Las versiones anteriores a la
 0.1.2 no tienen etiqueta: se publicaron solo en la rama principal.
 
-## [Sin publicar]
+## [0.1.5] — 2026-12-10
+
+### Corregido
+- `diagnose` y `explain` salen con código 2 y un mensaje claro por stderr si la ruta no existe o
+  no es un directorio. Antes `diagnose` terminaba con código 0 y «No aplica» (un error al escribir
+  la ruta pasaba en verde en un CI) y `explain` decía que el módulo no estaba declarado en el
+  proyecto.
+- `explain --file` con un fichero que no existe o no se puede leer sale con código 2 y un mensaje,
+  en vez de una traza de Python.
 
 ### Interno
 - CI: comprobación de tipos con mypy y cobertura mínima en todos los jobs de tests.
@@ -58,7 +66,7 @@ release en GitHub; desde la 0.1.4, también su paquete en PyPI. Las versiones an
   instalado, qué pide el proyecto (`requirements.txt` o `pyproject.toml`) y la orden exacta para
   arreglarlo. Las dependencias opcionales (dev/test) no cuentan como obligatorias.
 
-[Sin publicar]: https://github.com/jl-segurayuste/depexplain/compare/v0.1.4...HEAD
+[0.1.5]: https://github.com/jl-segurayuste/depexplain/releases/tag/v0.1.5
 [0.1.4]: https://github.com/jl-segurayuste/depexplain/releases/tag/v0.1.4
 [0.1.3]: https://github.com/jl-segurayuste/depexplain/releases/tag/v0.1.3
 [0.1.2]: https://github.com/jl-segurayuste/depexplain/releases/tag/v0.1.2

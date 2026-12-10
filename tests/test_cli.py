@@ -53,3 +53,26 @@ def test_explain_texto_sin_patron(project, capsys):
     rc = main(["explain", "esto no es un error", "--path", str(project)])
     assert rc == 1
     assert "No he reconocido" in capsys.readouterr().out
+
+
+def test_diagnose_ruta_inexistente_sale_2(tmp_path, capsys):
+    ruta = tmp_path / "no-existe"
+    assert main(["diagnose", str(ruta)]) == 2
+    assert "no existe" in capsys.readouterr().err
+
+
+def test_diagnose_con_un_fichero_sale_2(tmp_path, capsys):
+    fichero = tmp_path / "fichero.txt"
+    fichero.write_text("x")
+    assert main(["diagnose", str(fichero)]) == 2
+    assert "no es un directorio" in capsys.readouterr().err
+
+
+def test_explain_ruta_inexistente_sale_2(tmp_path, capsys):
+    assert main(["explain", "--path", str(tmp_path / "no-existe"), "ModuleNotFoundError: No module named 'yaml'"]) == 2
+    assert "no existe" in capsys.readouterr().err
+
+
+def test_explain_fichero_de_error_inexistente_sale_2(tmp_path, capsys):
+    assert main(["explain", "--path", str(tmp_path), "--file", str(tmp_path / "no-existe.txt")]) == 2
+    assert "no se pudo leer" in capsys.readouterr().err

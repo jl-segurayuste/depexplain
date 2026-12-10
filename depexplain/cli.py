@@ -10,8 +10,22 @@ from depexplain.explain import explain_undeclared, extract_module_name
 from depexplain.report import to_console, to_json
 
 
+def _repo_dir(raw: str) -> Path | None:
+    """Ruta del argumento si es un directorio; si no, avisa por stderr y devuelve None."""
+    path = Path(raw).resolve()
+    if not path.exists():
+        print(f"error: {path} no existe", file=sys.stderr)
+        return None
+    if not path.is_dir():
+        print(f"error: {path} no es un directorio", file=sys.stderr)
+        return None
+    return path
+
+
 def _cmd_diagnose(args: argparse.Namespace) -> int:
-    repo_path = Path(args.path).resolve()
+    repo_path = _repo_dir(args.path)
+    if repo_path is None:
+        return 2
     diagnoses = diagnose_project(repo_path, include_extras=args.include_extras)
     if diagnoses is None:
         print("No aplica: no se encontró requirements.txt ni pyproject.toml.")
@@ -28,8 +42,15 @@ def _cmd_diagnose(args: argparse.Namespace) -> int:
 
 
 def _cmd_explain(args: argparse.Namespace) -> int:
+    repo_path = _repo_dir(args.path)
+    if repo_path is None:
+        return 2
     if args.file:
-        error_text = Path(args.file).read_text(encoding="utf-8")
+        try:
+            error_text = Path(args.file).read_text(encoding="utf-8", errors="replace")
+        except OSError as exc:
+            print(f"error: no se pudo leer {args.file}: {exc.strerror}", file=sys.stderr)
+            return 2
     elif args.text:
         error_text = args.text
     else:
@@ -40,7 +61,6 @@ def _cmd_explain(args: argparse.Namespace) -> int:
         print("No he reconocido ningún ModuleNotFoundError/ImportError en ese texto.")
         return 1
 
-    repo_path = Path(args.path).resolve()
     diagnosis = diagnose_project_by_import_name(repo_path, module_name)
     if diagnosis is None:
         for line in explain_undeclared(module_name):
