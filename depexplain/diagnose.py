@@ -47,7 +47,7 @@ def diagnose_package(package: str, constraint: SpecifierSet) -> Diagnosis:
     try:
         satisfied = Version(installed) in constraint
     except InvalidVersion:
-        satisfied = True  # version no estandar (p.ej. de un VCS) -- no se puede comparar, no forzar
+        satisfied = True  # versión no estándar (p. ej. de un VCS) -- no se puede comparar, no forzar
 
     if not satisfied:
         return Diagnosis(
