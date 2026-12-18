@@ -1,5 +1,7 @@
 # depexplain
 
+> **Archivado (diciembre de 2026).** Este repositorio ya no se mantiene. La última versión sigue en PyPI y funciona (`pip install depexplain`), pero no recibirá cambios ni correcciones.
+
 [![PyPI](https://img.shields.io/pypi/v/depexplain.svg)](https://pypi.org/project/depexplain/)
 [![CI](https://github.com/jl-segurayuste/depexplain/actions/workflows/ci.yml/badge.svg)](https://github.com/jl-segurayuste/depexplain/actions/workflows/ci.yml)
 [![Python 3.11–3.15](https://img.shields.io/badge/python-3.11%20%E2%80%93%203.15-blue.svg)](https://github.com/jl-segurayuste/depexplain/blob/main/pyproject.toml)
